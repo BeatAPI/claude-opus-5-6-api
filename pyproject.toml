@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beatapi-claude-opus-5-6"
+version = "0.1.0"
+description = "Claude Opus 5.6 API Python starter & Day-1 probe via BeatAPI — live claude-opus-5-5 (65% off), GET /v1/models probe & $0.07/1M Prompt Caching."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "BeatAPI", email = "eric@beatapi.io"}]
+keywords = [
+  "claude-opus-5-6",
+  "claude-opus-5-6-api",
+  "claude-opus-5-5",
+  "anthropic-messages-api",
+  "prompt-caching",
+  "beatapi",
+  "claude-code",
+  "ai-agents",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Homepage = "https://beatapi.io/claude-opus-5-5-api"
+Documentation = "https://docs.beatapi.io"
+Repository = "https://github.com/BeatAPI/claude-opus-5-6-api"
+Issues = "https://github.com/BeatAPI/claude-opus-5-6-api/issues"
+
+[project.scripts]
+beatapi-opus-5-6 = "beatapi_opus_5_6.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

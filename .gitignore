@@ -6,3 +6,5 @@ __pycache__/
 .env
 *.mp4
 frames/
+build/
+*.egg-info/
