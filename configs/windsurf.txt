@@ -1,0 +1,5 @@
+Windsurf custom provider / MCP setup (BeatAPI):
+- Anthropic Messages Base URL: https://api.beatapi.io
+- API Key: <your BeatAPI key>
+- Live Model ID today: claude-opus-5-5
+- Optional MCP Server: npx -y @beatapi/claude-opus-5-6-mcp
