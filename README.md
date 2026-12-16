@@ -1,12 +1,22 @@
 <a href="https://beatapi.io/claude-opus-5-5-api?utm_source=github&utm_medium=readme&utm_campaign=claude-opus-5-6-api"><img src="./assets/readme-hero.webp" width="100%" alt="Claude Opus 5.6 API starter kit on BeatAPI"></a>
 
-[Opus 5.6 Video Gallery](https://github.com/BeatAPI/awesome-opus-5-6-videos) · [API Starter](https://github.com/BeatAPI/claude-opus-5-6-api) · [MCP Server](https://github.com/BeatAPI/claude-opus-5-6-mcp) · [n8n Workflows](https://github.com/BeatAPI/n8n-nodes-claude-opus-5-6)
+[Opus 5.6 Video Gallery](https://github.com/BeatAPI/awesome-opus-5-6-videos) · [API Starter](https://github.com/BeatAPI/claude-opus-5-6-api) · [MCP Server](https://github.com/BeatAPI/claude-opus-5-6-mcp) · [n8n Workflows](https://github.com/BeatAPI/n8n-nodes-claude-opus-5-6) · [YouTube Walkthrough](https://www.youtube.com/watch?v=UwExuYZVuOM)
 
 # Claude Opus 5.6 API Starter Kit (Python, Node.js, TypeScript & cURL)
 
 Build your Anthropic Messages API, Prompt Caching (`$0.07/1M` cached reads), and deterministic `window.seek(t)` HTML-to-MP4 pipeline on **live `claude-opus-5-5`** via BeatAPI today (65% off official list), and switch to Claude Opus 5.6 with a single `CLAUDE_MODEL` change on Day 1.
 
 > **Status Check (2026-12-16):** Anthropic has **not** announced Claude Opus 5.6 yet (no official model ID, no official pricing). All stealth sightings tracked in [`BeatAPI/awesome-opus-5-6-videos`](https://github.com/BeatAPI/awesome-opus-5-6-videos) are `Community-Reported · Unconfirmed`. The live flagship today is **`claude-opus-5-5`** (1M context / 128K output).
+
+## Video Walkthrough: Claude Opus 5.6 API: Release Date, Pricing & Live 5.5 Test
+
+<p><a href="https://www.youtube.com/watch?v=UwExuYZVuOM"><img src="https://i.ytimg.com/vi/UwExuYZVuOM/maxresdefault.jpg" width="640" alt="Claude Opus 5.6 API: Release Date, Pricing & Live 5.5 Test"></a></p>
+
+- **00:00** Claude Opus 5.6 API release date & access status
+- **00:40** Opus 5.6 API stealth rumors vs verifiable proof
+- **01:15** Claude Opus 5.5 API live test: single-file HTML loop
+- **02:05** Fixing the loop seam without breaking the scene
+- **03:00** Opus 5.6 API pricing, prompt caching & Day-1 switch
 
 ## 1. Zero-Cost Day-1 Release Probe (`GET /v1/models`)
 
