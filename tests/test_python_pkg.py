@@ -1,20 +1,35 @@
+import importlib.util
 import json
 import sys
 import unittest
 from pathlib import Path
 from unittest import mock
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from beatapi_opus_5_6 import (
     DEFAULT_BASE_URL,
     DEFAULT_MODEL,
     __version__,
     build_messages_payload,
+    classify_claude_models,
     estimate_cost,
     probe_models,
     send_message,
 )
+
+# Load standalone python/probe_models.py to verify parity
+_spec = importlib.util.spec_from_file_location("standalone_probe_models", REPO_ROOT / "python" / "probe_models.py")
+_standalone_probe = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_standalone_probe)
+
+
+def _mock_probe_response(ids: list[str]):
+    sample = json.dumps({"data": [{"id": m} for m in ids]}).encode("utf-8")
+    fake_resp = mock.MagicMock()
+    fake_resp.__enter__.return_value.read.return_value = sample
+    return fake_resp
 
 
 class TestBeatApiOpus56Package(unittest.TestCase):
@@ -61,17 +76,77 @@ class TestBeatApiOpus56Package(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 send_message("Hi", api_key="")
 
-    def test_probe_models_detects_live_5_6(self):
-        sample = json.dumps(
-            {"data": [{"id": "claude-opus-5-6"}, {"id": "claude-sonnet-5-6"}, {"id": "claude-opus-5-5"}]}
-        ).encode("utf-8")
-        fake_resp = mock.MagicMock()
-        fake_resp.__enter__.return_value.read.return_value = sample
-        with mock.patch("urllib.request.urlopen", return_value=fake_resp):
-            out = probe_models(api_key="")
-        self.assertTrue(out["opus_5_6_detected"])
-        self.assertEqual(out["recommended_live_model"], "claude-opus-5-6")
-        self.assertIn("claude-sonnet-5-6", out["opus_5_6_models"])
+    def test_probe_models_four_regression_cases(self):
+        cases = [
+            (
+                "only_opus",
+                ["claude-opus-5-6", "claude-opus-5-5"],
+                True,
+                False,
+                ["claude-opus-5-6"],
+                [],
+                "claude-opus-5-6",
+            ),
+            (
+                "only_sonnet",
+                ["claude-sonnet-5-6", "claude-opus-5-5"],
+                False,
+                True,
+                [],
+                ["claude-sonnet-5-6"],
+                "claude-sonnet-5-6",
+            ),
+            (
+                "both",
+                ["claude-sonnet-5-6", "claude-opus-5-6", "claude-opus-5-5"],
+                True,
+                True,
+                ["claude-opus-5-6"],
+                ["claude-sonnet-5-6"],
+                "claude-opus-5-6",
+            ),
+            (
+                "neither",
+                ["claude-opus-5-5", "claude-sonnet-5-5"],
+                False,
+                False,
+                [],
+                [],
+                None,
+            ),
+            (
+                "empty",
+                [],
+                False,
+                False,
+                [],
+                [],
+                None,
+            ),
+        ]
+        for label, ids, exp_opus, exp_sonnet, exp_opus_list, exp_sonnet_list, exp_rec in cases:
+            with self.subTest(case=label):
+                with mock.patch("urllib.request.urlopen", return_value=_mock_probe_response(ids)):
+                    out = probe_models(api_key="")
+                self.assertEqual(out["opus_5_6_detected"], exp_opus)
+                self.assertEqual(out["sonnet_5_6_detected"], exp_sonnet)
+                self.assertEqual(out["opus_5_6_models"], exp_opus_list)
+                self.assertEqual(out["sonnet_5_6_models"], exp_sonnet_list)
+                self.assertEqual(out["recommended_model"], exp_rec)
+                self.assertEqual(out["default_model"], "claude-opus-5-6")
+
+                # Verify standalone python/probe_models.py parity
+                standalone_out = _standalone_probe.classify_claude_models(ids)
+                self.assertEqual(standalone_out["opus_5_6_detected"], exp_opus)
+                self.assertEqual(standalone_out["sonnet_5_6_detected"], exp_sonnet)
+                self.assertEqual(standalone_out["opus_5_6_models"], exp_opus_list)
+                self.assertEqual(standalone_out["sonnet_5_6_models"], exp_sonnet_list)
+                self.assertEqual(standalone_out["recommended_model"], exp_rec)
+                self.assertEqual(standalone_out["default_model"], "claude-opus-5-6")
+
+                # Verify classify_claude_models helper directly
+                helper_out = classify_claude_models(ids)
+                self.assertEqual(helper_out["recommended_model"], exp_rec)
 
 
 if __name__ == "__main__":

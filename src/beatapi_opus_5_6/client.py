@@ -8,7 +8,9 @@ from typing import Any
 
 DEFAULT_BASE_URL = "https://direct.beatapi.io"
 FALLBACK_BASE_URL = "https://api.beatapi.io"
-DEFAULT_MODEL = "claude-opus-5-6"
+OPUS_5_6_MODEL = "claude-opus-5-6"
+SONNET_5_6_MODEL = "claude-sonnet-5-6"
+DEFAULT_MODEL = OPUS_5_6_MODEL
 
 # Verified LIVE BeatAPI pricing on 2026-12-22 (USD per 1M tokens · 65% off Anthropic official)
 MODEL_RATES: dict[str, dict[str, dict[str, float]]] = {
@@ -106,6 +108,33 @@ def estimate_cost(
     }
 
 
+def classify_claude_models(
+    ids: list[str],
+    default_model: str | None = None,
+) -> dict[str, Any]:
+    clean_ids = sorted(m for m in ids if isinstance(m, str) and m)
+    claude_ids = [m for m in clean_ids if any(tok in m.lower() for tok in ("claude", "opus", "sonnet"))]
+    opus_5_6_ids = [m for m in clean_ids if m == OPUS_5_6_MODEL]
+    sonnet_5_6_ids = [m for m in clean_ids if m == SONNET_5_6_MODEL]
+    opus_detected = len(opus_5_6_ids) > 0
+    sonnet_detected = len(sonnet_5_6_ids) > 0
+    if opus_detected:
+        recommended: str | None = OPUS_5_6_MODEL
+    elif sonnet_detected:
+        recommended = SONNET_5_6_MODEL
+    else:
+        recommended = None
+    return {
+        "opus_5_6_detected": opus_detected,
+        "sonnet_5_6_detected": sonnet_detected,
+        "opus_5_6_models": opus_5_6_ids,
+        "sonnet_5_6_models": sonnet_5_6_ids,
+        "recommended_model": recommended,
+        "default_model": get_model(default_model),
+        "live_claude_models": claude_ids,
+    }
+
+
 def probe_models(
     base_url: str | None = None,
     api_key: str | None = None,
@@ -119,16 +148,10 @@ def probe_models(
     req = urllib.request.Request(endpoint, headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         payload = json.loads(resp.read().decode("utf-8"))
-    ids = sorted(m.get("id", "") for m in payload.get("data", []) if isinstance(m, dict))
-    claude_ids = [m for m in ids if "claude" in m.lower() or "opus" in m.lower()]
-    opus_5_6_ids = [m for m in claude_ids if "5-6" in m or "5.6" in m]
-    recommended = "claude-opus-5-6" if "claude-opus-5-6" in opus_5_6_ids else (opus_5_6_ids[0] if opus_5_6_ids else DEFAULT_MODEL)
+    ids = [m.get("id", "") for m in payload.get("data", []) if isinstance(m, dict)]
     return {
         "endpoint": endpoint,
-        "opus_5_6_detected": len(opus_5_6_ids) > 0,
-        "opus_5_6_models": opus_5_6_ids,
-        "recommended_live_model": recommended,
-        "live_claude_models": claude_ids,
+        **classify_claude_models(ids),
     }
 
 
