@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BASE_URL="${BEATAPI_BASE_URL:-https://api.beatapi.io}"
-MODEL="${CLAUDE_MODEL:-claude-opus-5-5}"
+BASE_URL="${BEATAPI_BASE_URL:-https://direct.beatapi.io}"
+MODEL="${CLAUDE_MODEL:-claude-opus-5-6}"
 MODE="${1:-probe}"
 
 if [ "$MODE" = "probe" ]; then

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-const baseUrl = (process.env.BEATAPI_BASE_URL || 'https://api.beatapi.io').replace(/\/$/, '');
-const model = process.env.CLAUDE_MODEL || 'claude-opus-5-5';
+const baseUrl = (process.env.BEATAPI_BASE_URL || 'https://direct.beatapi.io').replace(/\/$/, '');
+const model = process.env.CLAUDE_MODEL || 'claude-opus-5-6';
 const apiKey = (process.env.BEATAPI_API_KEY || '').trim();
 if (!apiKey) {
   console.error('Set BEATAPI_API_KEY before sending Messages requests.');

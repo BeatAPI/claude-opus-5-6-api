@@ -1,5 +1,5 @@
 Cursor custom Anthropic-compatible settings (BeatAPI):
-- Base URL: https://api.beatapi.io
-- API Key: <your BeatAPI key from https://beatapi.io/claude-opus-5-5-api>
-- Live Model ID today: claude-opus-5-5
-- Day-1 Opus 5.6 swap: update model string once Anthropic publishes the official model ID.
+- Base URL: https://direct.beatapi.io (fallback: https://api.beatapi.io)
+- API Key: <your BeatAPI key from https://beatapi.io/claude-opus-5-6-api>
+- Default Live Model ID: claude-opus-5-6 (also live: claude-sonnet-5-6, claude-opus-5-5, claude-sonnet-5-5)
+- Docs: https://docs.beatapi.io/api-reference/text-api/claude-messages

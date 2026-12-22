@@ -1,19 +1,21 @@
 ---
 name: claude-opus-5-6-api
-description: Claude Opus 5.6 API starter skill via BeatAPI — probe live GET /v1/models for Opus 5.6 Day-1 availability, call Anthropic Messages API with $0.07/1M Prompt Caching on live claude-opus-5-5 (65% off), and switch CLAUDE_MODEL in one env var.
+description: LIVE Claude Opus 5.6 & Sonnet 5.6 API starter skill via BeatAPI — call Anthropic Messages API (https://direct.beatapi.io) with claude-opus-5-6 ($1.40/$7.00, $0.07 cached, 65% off) or claude-sonnet-5-6 ($0.70/$3.50, 65% off) and run zero-cost /v1/models checks.
 ---
 
-# Claude Opus 5.6 API Skill (BeatAPI)
+# Claude Opus 5.6 & Sonnet 5.6 API Skill (BeatAPI)
 
-Use this skill when a developer asks to test, integrate, or prepare for **Claude Opus 5.6 API** via BeatAPI (`https://api.beatapi.io`) while running production traffic on live `claude-opus-5-5` (65% off standard pricing) with Day-1 zero-code swap.
+Use this skill when a developer integrates **Claude Opus 5.6** (`claude-opus-5-6`) or **Claude Sonnet 5.6** (`claude-sonnet-5-6`) via BeatAPI (`https://direct.beatapi.io`, fallback `https://api.beatapi.io`) at **65% off** Anthropic official pricing.
 
-## Truthfulness Boundary
-- Default live model: `claude-opus-5-5` (`$1.40` input / `$0.07` cached read / `$7.00` output per 1M tokens on BeatAPI).
-- Never fabricate a `claude-opus-5-6` model ID or price before `GET https://api.beatapi.io/v1/models` returns it.
-- Homepage & API keys: https://beatapi.io/claude-opus-5-5-api
+## Live Facts & Pricing (2026-12-22)
+- **`claude-opus-5-6`** (default, 1M context): `$1.40` Input / `$0.07` Cached / `$1.75` Cache Write 5m / `$2.80` Cache Write 1h / `$7.00` Output per 1M tokens (65% off `$4.00/$20.00`).
+- **`claude-sonnet-5-6`**: `$0.70` Input / `$0.07` Cached / `$0.875` Cache Write 5m / `$1.40` Cache Write 1h / `$3.50` Output per 1M tokens (65% off `$2.00/$10.00`).
+- Parallel compatibility: `claude-opus-5-5` and `claude-sonnet-5-5` remain live at identical rates.
+- API Page & Keys: https://beatapi.io/claude-opus-5-6-api
+- Claude Messages Docs: https://docs.beatapi.io/api-reference/text-api/claude-messages
 
-## Zero-Cost Day-1 Launch Probe
-Run before any paid call to check whether Claude Opus 5.6 is live on BeatAPI:
+## Zero-Cost Live Model Verification
+Check active Claude 5.6 model IDs on BeatAPI with zero token spend:
 
 ```bash
 python3 python/probe_models.py
@@ -22,7 +24,7 @@ beatapi-opus-5-6 probe
 ```
 
 ## Anthropic Messages API with Prompt Caching (`$0.07/1M` cached read)
-Set `BEATAPI_API_KEY` (and keep `CLAUDE_MODEL=claude-opus-5-5` until Day-1 Opus 5.6 ID appears):
+Set `BEATAPI_API_KEY` (`CLAUDE_MODEL` defaults to `claude-opus-5-6`; set `claude-sonnet-5-6` for fast/cost-optimized workloads):
 
 ```python
 from beatapi_opus_5_6 import send_message, estimate_cost
@@ -32,6 +34,7 @@ resp = send_message(
     prompt="Build a deterministic HTML canvas animation with window.seek(t).",
     system_context="Always expose window.seek(t) in seconds for 60fps capture.",
     enable_cache=True,
+    model="claude-opus-5-6",
 )
 ```
 

@@ -1,11 +1,11 @@
 {
   "name": "claude-opus-5-6-api-starter",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "license": "MIT",
   "author": "BeatAPI",
-  "description": "Claude Opus 5.6 API starter kit in Python, Node.js, TypeScript & cURL via BeatAPI.",
+  "description": "LIVE Claude Opus 5.6 & Sonnet 5.6 API starter kit in Python, Node.js, TypeScript & cURL via BeatAPI (65% off).",
   "engines": {
     "node": ">=22"
   },

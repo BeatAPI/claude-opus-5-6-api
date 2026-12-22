@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Zero-cost release probe for Claude Opus 5.6 on BeatAPI (/v1/models)."""
+"""Zero-cost live model check for Claude Opus 5.6 & Sonnet 5.6 on BeatAPI (/v1/models)."""
 import json
 import os
 import sys
 import urllib.request
 
-BASE_URL = os.environ.get("BEATAPI_BASE_URL", "https://api.beatapi.io").rstrip("/")
+BASE_URL = os.environ.get("BEATAPI_BASE_URL", "https://direct.beatapi.io").rstrip("/")
 API_KEY = os.environ.get("BEATAPI_API_KEY", "").strip()
 
 
@@ -19,11 +19,12 @@ def probe_models() -> dict:
     ids = sorted(m.get("id", "") for m in payload.get("data", []) if isinstance(m, dict))
     claude_ids = [m for m in ids if "claude" in m.lower() or "opus" in m.lower()]
     opus_5_6_ids = [m for m in claude_ids if "5-6" in m or "5.6" in m]
+    recommended = "claude-opus-5-6" if "claude-opus-5-6" in opus_5_6_ids else (opus_5_6_ids[0] if opus_5_6_ids else "claude-opus-5-6")
     return {
         "endpoint": f"{BASE_URL}/v1/models",
         "opus_5_6_detected": len(opus_5_6_ids) > 0,
         "opus_5_6_models": opus_5_6_ids,
-        "recommended_live_model": opus_5_6_ids[0] if opus_5_6_ids else "claude-opus-5-5",
+        "recommended_live_model": recommended,
         "live_claude_models": claude_ids,
     }
 
@@ -32,7 +33,7 @@ if __name__ == "__main__":
     try:
         result = probe_models()
         print(json.dumps(result, indent=2))
-        sys.exit(0 if result["opus_5_6_detected"] else 0)
+        sys.exit(0)
     except Exception as exc:
         print(json.dumps({"error": str(exc)}, indent=2), file=sys.stderr)
         sys.exit(1)

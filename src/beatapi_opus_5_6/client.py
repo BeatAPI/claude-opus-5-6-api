@@ -1,4 +1,4 @@
-"""Zero-dependency BeatAPI client for Claude Opus 5.6 Day-1 probe and live claude-opus-5-5 Messages API."""
+"""Zero-dependency BeatAPI client for LIVE Claude Opus 5.6 & Sonnet 5.6 Messages API."""
 from __future__ import annotations
 
 import json
@@ -6,14 +6,51 @@ import os
 import urllib.request
 from typing import Any
 
-DEFAULT_BASE_URL = "https://api.beatapi.io"
-DEFAULT_MODEL = "claude-opus-5-5"
+DEFAULT_BASE_URL = "https://direct.beatapi.io"
+FALLBACK_BASE_URL = "https://api.beatapi.io"
+DEFAULT_MODEL = "claude-opus-5-6"
 
-# Verified live rates on 2026-12-16 (USD per 1M tokens) for claude-opus-5-5
-RATES: dict[str, dict[str, float]] = {
-    "beatapi": {"input": 1.40, "cached_read": 0.07, "output": 7.00},
-    "anthropic_official": {"input": 4.00, "cached_read": 0.40, "output": 20.00},
+# Verified LIVE BeatAPI pricing on 2026-12-22 (USD per 1M tokens · 65% off Anthropic official)
+MODEL_RATES: dict[str, dict[str, dict[str, float]]] = {
+    "claude-opus-5-6": {
+        "beatapi": {
+            "input": 1.40,
+            "cached_read": 0.07,
+            "cache_write_5m": 1.75,
+            "cache_write_1h": 2.80,
+            "output": 7.00,
+        },
+        "anthropic_official": {
+            "input": 4.00,
+            "cached_read": 0.40,
+            "cache_write_5m": 5.00,
+            "cache_write_1h": 8.00,
+            "output": 20.00,
+        },
+    },
+    "claude-sonnet-5-6": {
+        "beatapi": {
+            "input": 0.70,
+            "cached_read": 0.07,
+            "cache_write_5m": 0.875,
+            "cache_write_1h": 1.40,
+            "output": 3.50,
+        },
+        "anthropic_official": {
+            "input": 2.00,
+            "cached_read": 0.20,
+            "cache_write_5m": 2.50,
+            "cache_write_1h": 4.00,
+            "output": 10.00,
+        },
+    },
 }
+# Parallel legacy compatibility at identical rates
+MODEL_RATES["claude-opus-5-5"] = MODEL_RATES["claude-opus-5-6"]
+MODEL_RATES["claude-sonnet-5-5"] = MODEL_RATES["claude-sonnet-5-6"]
+
+# Default Opus rate alias for backwards compatibility
+RATES: dict[str, dict[str, float]] = MODEL_RATES["claude-opus-5-6"]
 
 
 def get_base_url(base_url: str | None = None) -> str:
@@ -24,25 +61,45 @@ def get_model(model: str | None = None) -> str:
     return (model or os.environ.get("CLAUDE_MODEL") or DEFAULT_MODEL).strip()
 
 
+def _resolve_rates(model_id: str) -> dict[str, dict[str, float]]:
+    low = model_id.lower()
+    if low in MODEL_RATES:
+        return MODEL_RATES[low]
+    if "sonnet" in low:
+        return MODEL_RATES["claude-sonnet-5-6"]
+    return MODEL_RATES["claude-opus-5-6"]
+
+
 def estimate_cost(
     input_tokens: int,
     cached_read_tokens: int,
     output_tokens: int,
     model: str | None = None,
+    cache_write_5m_tokens: int = 0,
+    cache_write_1h_tokens: int = 0,
 ) -> dict[str, Any]:
+    resolved_model = get_model(model)
+    rates = _resolve_rates(resolved_model)
+
     def calc(r: dict[str, float]) -> float:
         return round(
-            (input_tokens * r["input"] + cached_read_tokens * r["cached_read"] + output_tokens * r["output"])
+            (
+                input_tokens * r["input"]
+                + cached_read_tokens * r["cached_read"]
+                + cache_write_5m_tokens * r["cache_write_5m"]
+                + cache_write_1h_tokens * r["cache_write_1h"]
+                + output_tokens * r["output"]
+            )
             / 1_000_000,
             6,
         )
 
-    beatapi_usd = calc(RATES["beatapi"])
-    official_usd = calc(RATES["anthropic_official"])
+    beatapi_usd = calc(rates["beatapi"])
+    official_usd = calc(rates["anthropic_official"])
     savings_pct = round((1 - beatapi_usd / official_usd) * 100, 2) if official_usd else 0.0
     return {
-        "model": get_model(model),
-        "as_of": "2026-12-16",
+        "model": resolved_model,
+        "as_of": "2026-12-22",
         "beatapi_usd": beatapi_usd,
         "anthropic_official_usd": official_usd,
         "savings_pct": savings_pct,
@@ -65,11 +122,12 @@ def probe_models(
     ids = sorted(m.get("id", "") for m in payload.get("data", []) if isinstance(m, dict))
     claude_ids = [m for m in ids if "claude" in m.lower() or "opus" in m.lower()]
     opus_5_6_ids = [m for m in claude_ids if "5-6" in m or "5.6" in m]
+    recommended = "claude-opus-5-6" if "claude-opus-5-6" in opus_5_6_ids else (opus_5_6_ids[0] if opus_5_6_ids else DEFAULT_MODEL)
     return {
         "endpoint": endpoint,
         "opus_5_6_detected": len(opus_5_6_ids) > 0,
         "opus_5_6_models": opus_5_6_ids,
-        "recommended_live_model": opus_5_6_ids[0] if opus_5_6_ids else DEFAULT_MODEL,
+        "recommended_live_model": recommended,
         "live_claude_models": claude_ids,
     }
 

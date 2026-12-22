@@ -4,14 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "beatapi-claude-opus-5-6"
-version = "0.1.0"
-description = "Claude Opus 5.6 API Python starter & Day-1 probe via BeatAPI — live claude-opus-5-5 (65% off), GET /v1/models probe & $0.07/1M Prompt Caching."
+version = "0.2.0"
+description = "Claude Opus 5.6 & Sonnet 5.6 API Python starter via BeatAPI — LIVE claude-opus-5-6 ($1.40/$7.00) & claude-sonnet-5-6 ($0.70/$3.50), 65% off with $0.07/1M Prompt Caching."
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"
 authors = [{name = "BeatAPI", email = "eric@beatapi.io"}]
 keywords = [
   "claude-opus-5-6",
+  "claude-sonnet-5-6",
   "claude-opus-5-6-api",
   "claude-opus-5-5",
   "anthropic-messages-api",
@@ -21,7 +22,7 @@ keywords = [
   "ai-agents",
 ]
 classifiers = [
-  "Development Status :: 4 - Beta",
+  "Development Status :: 5 - Production/Stable",
   "Intended Audience :: Developers",
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
@@ -32,8 +33,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://beatapi.io/claude-opus-5-5-api"
-Documentation = "https://docs.beatapi.io"
+Homepage = "https://beatapi.io/claude-opus-5-6-api"
+Documentation = "https://docs.beatapi.io/api-reference/text-api/claude-messages"
 Repository = "https://github.com/BeatAPI/claude-opus-5-6-api"
 Issues = "https://github.com/BeatAPI/claude-opus-5-6-api/issues"
 
