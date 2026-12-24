@@ -12,7 +12,7 @@ Use this skill when a developer integrates **Claude Opus 5.6** (`claude-opus-5-6
 - **`claude-sonnet-5-6`**: `$0.70` Input / `$0.07` Cached / `$0.875` Cache Write 5m / `$1.40` Cache Write 1h / `$3.50` Output per 1M tokens (65% off `$2.00/$10.00`).
 - Parallel compatibility: `claude-opus-5-5` and `claude-sonnet-5-5` remain live at identical rates.
 - API Page & Keys: https://beatapi.io/claude-opus-5-6-api
-- Claude Messages Docs: https://docs.beatapi.io/api-reference/text-api/claude-messages
+- Claude Messages Docs: https://beatapi.io/docs/api-reference/text-api/claude-messages
 
 ## Zero-Cost Live Model Verification
 Check active Claude 5.6 model IDs on BeatAPI with zero token spend:
