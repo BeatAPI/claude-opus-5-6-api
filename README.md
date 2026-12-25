@@ -1,6 +1,6 @@
-<a href="https://beatapi.io/claude-opus-5-6-api?utm_source=github&utm_medium=readme&utm_campaign=claude-opus-5-6-api"><img src="./assets/readme-hero.webp" width="100%" alt="Claude Opus 5.6 API starter kit on BeatAPI"></a>
+<a href="https://beatapi.io/claude-opus-5-6-api?utm_source=github&utm_medium=referral&utm_campaign=claude-opus-5-6-api"><img src="./assets/readme-hero.webp" width="100%" alt="Claude Opus 5.6 API starter kit on BeatAPI"></a>
 
-[Claude Opus 5.6 API (LIVE · 65% Off)](https://beatapi.io/claude-opus-5-6-api?utm_source=github&utm_medium=readme&utm_campaign=claude-opus-5-6-api) · [Claude Sonnet 5.6 API (LIVE · 65% Off)](https://beatapi.io/claude-sonnet-5-6-api?utm_source=github&utm_medium=readme&utm_campaign=claude-opus-5-6-api) · [Live Opus 5.6 Gallery](https://beatapi.io/claude-opus-5-6-prompts?utm_source=github&utm_medium=readme&utm_campaign=claude-opus-5-6-api) · [Claude Messages API Docs](https://beatapi.io/docs/api-reference/text-api/claude-messages?utm_source=github&utm_medium=readme&utm_campaign=claude-opus-5-6-api) · [Opus 5.6 Video Gallery](https://github.com/BeatAPI/awesome-opus-5-6-videos) · [API Starter](https://github.com/BeatAPI/claude-opus-5-6-api) · [MCP Server](https://github.com/BeatAPI/claude-opus-5-6-mcp) · [n8n Workflows](https://github.com/BeatAPI/n8n-nodes-claude-opus-5-6) · [YouTube Walkthrough](https://www.youtube.com/watch?v=UwExuYZVuOM) · [Podcast EP08](https://open.spotify.com/episode/1OjXVWVs8wOvpNYVQay7Dy) · [GitBook Guide](https://wmhub.gitbook.io/beatapi/model-guides/claude-opus-5-6-api-preview-guide)
+[Claude Opus 5.6 API (LIVE · 65% Off)](https://beatapi.io/claude-opus-5-6-api?utm_source=github&utm_medium=referral&utm_campaign=claude-opus-5-6-api) · [Claude Sonnet 5.6 API (LIVE · 65% Off)](https://beatapi.io/claude-sonnet-5-6-api?utm_source=github&utm_medium=referral&utm_campaign=claude-opus-5-6-api) · [Live Opus 5.6 Gallery](https://beatapi.io/claude-opus-5-6-prompts?utm_source=github&utm_medium=referral&utm_campaign=claude-opus-5-6-api) · [Claude Messages API Docs](https://beatapi.io/docs/api-reference/text-api/claude-messages?utm_source=github&utm_medium=referral&utm_campaign=claude-opus-5-6-api) · [Opus 5.6 Video Gallery](https://github.com/BeatAPI/awesome-opus-5-6-videos) · [API Starter](https://github.com/BeatAPI/claude-opus-5-6-api) · [MCP Server](https://github.com/BeatAPI/claude-opus-5-6-mcp) · [n8n Workflows](https://github.com/BeatAPI/n8n-nodes-claude-opus-5-6) · [YouTube Walkthrough](https://www.youtube.com/watch?v=UwExuYZVuOM) · [Podcast EP08](https://open.spotify.com/episode/1OjXVWVs8wOvpNYVQay7Dy) · [GitBook Guide](https://wmhub.gitbook.io/beatapi/model-guides/claude-opus-5-6-api-preview-guide)
 
 # Claude Opus 5.6 & Sonnet 5.6 API Starter Kit (Python, Node.js, TypeScript & cURL)
 
@@ -34,7 +34,7 @@ bash curl/examples.sh probe
 
 ## 2. Quick Start (`POST /v1/messages` + Prompt Caching)
 
-Export `BEATAPI_API_KEY` (get one via [BeatAPI Claude Opus 5.6 API](https://beatapi.io/claude-opus-5-6-api?utm_source=github&utm_medium=readme&utm_campaign=claude-opus-5-6-api)). Defaults to `claude-opus-5-6`; switch to `claude-sonnet-5-6` (or legacy `claude-opus-5-5` / `claude-sonnet-5-5`) with one environment variable:
+Export `BEATAPI_API_KEY` (get one via [BeatAPI Claude Opus 5.6 API](https://beatapi.io/claude-opus-5-6-api?utm_source=github&utm_medium=referral&utm_campaign=claude-opus-5-6-api)). Defaults to `claude-opus-5-6`; switch to `claude-sonnet-5-6` (or legacy `claude-opus-5-5` / `claude-sonnet-5-5`) with one environment variable:
 
 ```sh
 export BEATAPI_BASE_URL="https://direct.beatapi.io" # fallback: https://api.beatapi.io
@@ -54,7 +54,7 @@ beatapi-opus-5-6 probe
 beatapi-opus-5-6 cost --model claude-opus-5-6 --input 120000 --cached 800000 --output 48000
 ```
 
-TypeScript SDK helpers and strict types live in [`typescript/client.ts`](./typescript/client.ts) (`npm ci && npm test`). Full protocol reference: [Claude Messages API Docs](https://beatapi.io/docs/api-reference/text-api/claude-messages?utm_source=github&utm_medium=readme&utm_campaign=claude-opus-5-6-api).
+TypeScript SDK helpers and strict types live in [`typescript/client.ts`](./typescript/client.ts) (`npm ci && npm test`). Full protocol reference: [Claude Messages API Docs](https://beatapi.io/docs/api-reference/text-api/claude-messages?utm_source=github&utm_medium=referral&utm_campaign=claude-opus-5-6-api).
 
 ## 3. Client Switch Snippets (Claude Code, Cursor & Windsurf)
 
@@ -66,7 +66,7 @@ TypeScript SDK helpers and strict types live in [`typescript/client.ts`](./types
 
 ## 4. Deterministic `window.seek(t)` HTML-to-MP4 Renderer
 
-Pure-code animation pipelines drop frames if you screen-record `requestAnimationFrame`. Instead, require Claude to expose `window.seek(t)` and render exact 60fps frames through Chromium + FFmpeg (full workflow in our [Pure-Code Video Guide](https://beatapi.io/blog/how-to-make-videos-with-claude-opus-5-5?utm_source=github&utm_medium=readme&utm_campaign=claude-opus-5-6-api)):
+Pure-code animation pipelines drop frames if you screen-record `requestAnimationFrame`. Instead, require Claude to expose `window.seek(t)` and render exact 60fps frames through Chromium + FFmpeg (full workflow in our [Pure-Code Video Guide](https://beatapi.io/blog/how-to-make-videos-with-claude-opus-5-5?utm_source=github&utm_medium=referral&utm_campaign=claude-opus-5-6-api)):
 
 ```sh
 python3 renderer/render_seek_mp4.py renderer/sample_scene.html output.mp4 --duration 4 --fps 60
@@ -98,4 +98,4 @@ CLAUDE_MODEL=claude-sonnet-5-6 python3 python/client.py cost 120000 800000 48000
 - Always enforce client timeouts and per-run token budgets on open-ended 3D/code-generation loops.
 - If `https://direct.beatapi.io` is unreachable from your network, set `BEATAPI_BASE_URL=https://api.beatapi.io`.
 
-[Claude Opus 5.6 API (65% Off)](https://beatapi.io/claude-opus-5-6-api?utm_source=github&utm_medium=readme&utm_campaign=claude-opus-5-6-api) · [Claude Sonnet 5.6 API (65% Off)](https://beatapi.io/claude-sonnet-5-6-api?utm_source=github&utm_medium=readme&utm_campaign=claude-opus-5-6-api) · [Claude Opus 5.6 Prompt Gallery](https://beatapi.io/claude-opus-5-6-prompts?utm_source=github&utm_medium=readme&utm_campaign=claude-opus-5-6-api) · [Claude Messages API Docs](https://beatapi.io/docs/api-reference/text-api/claude-messages?utm_source=github&utm_medium=readme&utm_campaign=claude-opus-5-6-api) · [Live Pricing](https://beatapi.io/pricing?utm_source=github&utm_medium=readme&utm_campaign=claude-opus-5-6-api) · [Pure-Code Video Guide](https://beatapi.io/blog/how-to-make-videos-with-claude-opus-5-5?utm_source=github&utm_medium=readme&utm_campaign=claude-opus-5-6-api)
+[Claude Opus 5.6 API (65% Off)](https://beatapi.io/claude-opus-5-6-api?utm_source=github&utm_medium=referral&utm_campaign=claude-opus-5-6-api) · [Claude Sonnet 5.6 API (65% Off)](https://beatapi.io/claude-sonnet-5-6-api?utm_source=github&utm_medium=referral&utm_campaign=claude-opus-5-6-api) · [Claude Opus 5.6 Prompt Gallery](https://beatapi.io/claude-opus-5-6-prompts?utm_source=github&utm_medium=referral&utm_campaign=claude-opus-5-6-api) · [Claude Messages API Docs](https://beatapi.io/docs/api-reference/text-api/claude-messages?utm_source=github&utm_medium=referral&utm_campaign=claude-opus-5-6-api) · [Live Pricing](https://beatapi.io/pricing?utm_source=github&utm_medium=referral&utm_campaign=claude-opus-5-6-api) · [Pure-Code Video Guide](https://beatapi.io/blog/how-to-make-videos-with-claude-opus-5-5?utm_source=github&utm_medium=referral&utm_campaign=claude-opus-5-6-api)
