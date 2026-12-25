@@ -1,6 +1,6 @@
 <a href="https://beatapi.io/claude-opus-5-6-api?utm_source=github&utm_medium=referral&utm_campaign=claude-opus-5-6-api"><img src="./assets/readme-hero.webp" width="100%" alt="Claude Opus 5.6 API starter kit on BeatAPI"></a>
 
-[Claude Opus 5.6 API (LIVE · 65% Off)](https://beatapi.io/claude-opus-5-6-api?utm_source=github&utm_medium=referral&utm_campaign=claude-opus-5-6-api) · [Claude Sonnet 5.6 API (LIVE · 65% Off)](https://beatapi.io/claude-sonnet-5-6-api?utm_source=github&utm_medium=referral&utm_campaign=claude-opus-5-6-api) · [Live Opus 5.6 Gallery](https://beatapi.io/claude-opus-5-6-prompts?utm_source=github&utm_medium=referral&utm_campaign=claude-opus-5-6-api) · [Claude Messages API Docs](https://beatapi.io/docs/api-reference/text-api/claude-messages?utm_source=github&utm_medium=referral&utm_campaign=claude-opus-5-6-api) · [Opus 5.6 Video Gallery](https://github.com/BeatAPI/awesome-opus-5-6-videos) · [API Starter](https://github.com/BeatAPI/claude-opus-5-6-api) · [MCP Server](https://github.com/BeatAPI/claude-opus-5-6-mcp) · [n8n Workflows](https://github.com/BeatAPI/n8n-nodes-claude-opus-5-6) · [YouTube Walkthrough](https://www.youtube.com/watch?v=UwExuYZVuOM) · [Podcast EP08](https://open.spotify.com/episode/1OjXVWVs8wOvpNYVQay7Dy) · [GitBook Guide](https://wmhub.gitbook.io/beatapi/model-guides/claude-opus-5-6-api-preview-guide)
+[Claude Opus 5.6 API (LIVE · 65% Off)](https://beatapi.io/claude-opus-5-6-api?utm_source=github&utm_medium=referral&utm_campaign=claude-opus-5-6-api) · [Live Opus 5.6 Gallery](https://beatapi.io/claude-opus-5-6-prompts?utm_source=github&utm_medium=referral&utm_campaign=claude-opus-5-6-api) · [Claude Sonnet 5.6 API (LIVE · 65% Off)](https://beatapi.io/claude-sonnet-5-6-api?utm_source=github&utm_medium=referral&utm_campaign=claude-opus-5-6-api) · [Claude Messages API Docs](https://beatapi.io/docs/api-reference/text-api/claude-messages?utm_source=github&utm_medium=referral&utm_campaign=claude-opus-5-6-api) · [Opus 5.6 Video Gallery](https://github.com/BeatAPI/awesome-opus-5-6-videos) · [API Starter](https://github.com/BeatAPI/claude-opus-5-6-api) · [MCP Server](https://github.com/BeatAPI/claude-opus-5-6-mcp) · [n8n Workflows](https://github.com/BeatAPI/n8n-nodes-claude-opus-5-6) · [YouTube Walkthrough](https://www.youtube.com/watch?v=UwExuYZVuOM) · [Podcast EP08](https://open.spotify.com/episode/1OjXVWVs8wOvpNYVQay7Dy) · [GitBook Guide](https://beatapi.gitbook.io/beatapi/model-guides/claude-opus-5-6-api-preview-guide)
 
 # Claude Opus 5.6 & Sonnet 5.6 API Starter Kit (Python, Node.js, TypeScript & cURL)
 
@@ -18,7 +18,7 @@ Production-ready Anthropic Messages API starter kit, PyPI CLI (`beatapi-claude-o
 - **02:05** Fixing the loop seam without breaking the scene
 - **03:00** Prompt Caching math (`$0.07/1M` cached reads) & model swap
 
-Also available as [Spotify Podcast EP08](https://open.spotify.com/episode/1OjXVWVs8wOvpNYVQay7Dy) and the [BeatAPI GitBook Guide](https://wmhub.gitbook.io/beatapi/model-guides/claude-opus-5-6-api-preview-guide).
+Also available as [Spotify Podcast EP08](https://open.spotify.com/episode/1OjXVWVs8wOvpNYVQay7Dy) and the [BeatAPI GitBook Guide](https://beatapi.gitbook.io/beatapi/model-guides/claude-opus-5-6-api-preview-guide).
 
 ## 1. Zero-Cost Live Model Verification (`GET /v1/models`)
 
