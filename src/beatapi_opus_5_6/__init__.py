@@ -1,3 +1,7 @@
+# [INPUT]: 同包客户端实现
+# [OUTPUT]: SDK 公共接口和发行版本
+# [POS]: Python 包入口
+# [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 """Claude Opus 5.6 & Sonnet 5.6 API starter & Messages client via BeatAPI."""
 from .client import (
     DEFAULT_BASE_URL,
@@ -28,4 +32,4 @@ __all__ = [
     "probe_models",
     "send_message",
 ]
-__version__ = "0.2.0"
+__version__ = "0.2.1"

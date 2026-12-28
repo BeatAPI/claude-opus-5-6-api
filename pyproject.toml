@@ -1,30 +1,30 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "beatapi-claude-opus-5-6"
-version = "0.2.0"
-description = "Claude Opus 5.6 & Sonnet 5.6 API Python starter via BeatAPI — LIVE claude-opus-5-6 ($1.40/$7.00) & claude-sonnet-5-6 ($0.70/$3.50), 65% off with $0.07/1M Prompt Caching."
-readme = "README.md"
-license = {text = "MIT"}
+version = "0.2.1"
+description = "Claude Opus 5.6 API Python client via BeatAPI for Messages API calls with one BEATAPI_API_KEY."
+readme = "PYPI_README.md"
+license = "MIT"
 requires-python = ">=3.10"
-authors = [{name = "BeatAPI", email = "eric@beatapi.io"}]
+authors = [{ name = "BeatAPI", email = "eric@beatapi.io" }]
 keywords = [
-  "claude-opus-5-6",
-  "claude-sonnet-5-6",
-  "claude-opus-5-6-api",
-  "claude-opus-5-5",
-  "anthropic-messages-api",
-  "prompt-caching",
-  "beatapi",
-  "claude-code",
-  "ai-agents",
+    "beatapi",
+    "claude-opus-5-6",
+    "claude-opus-5-6-api",
+    "claude-messages-api",
+    "llm-api",
+    "text-generation",
+    "ai-api",
+    "python-client",
+    "api-wrapper",
 ]
+
 classifiers = [
   "Development Status :: 5 - Production/Stable",
   "Intended Audience :: Developers",
-  "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
@@ -34,7 +34,9 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://beatapi.io/claude-opus-5-6-api"
+Pricing = "https://beatapi.io/pricing"
 Documentation = "https://beatapi.io/docs/api-reference/text-api/claude-messages"
+"Prompt Gallery" = "https://beatapi.io/claude-opus-5-6-prompts"
 Repository = "https://github.com/BeatAPI/claude-opus-5-6-api"
 Issues = "https://github.com/BeatAPI/claude-opus-5-6-api/issues"
 
