@@ -1,3 +1,7 @@
+# [INPUT]: 本地 SDK 与模拟响应
+# [OUTPUT]: 版本与客户端行为断言
+# [POS]: 离线回归测试
+# [PROTOCOL]: 变更时更新此头部，然后检查 AGENTS.md
 import importlib.util
 import json
 import sys
@@ -34,7 +38,7 @@ def _mock_probe_response(ids: list[str]):
 
 class TestBeatApiOpus56Package(unittest.TestCase):
     def test_defaults_are_live(self):
-        self.assertEqual(__version__, "0.2.0")
+        self.assertEqual(__version__, "0.2.1")
         self.assertEqual(DEFAULT_MODEL, "claude-opus-5-6")
         self.assertEqual(DEFAULT_BASE_URL, "https://direct.beatapi.io")
 
